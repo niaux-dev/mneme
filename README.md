@@ -26,7 +26,8 @@ The full specification is [docs/format.md](docs/format.md).
 * **Description** (`mneme/plot/1`): panels, axes (quantity, unit, scale, limits) and series with
   their mark (`line`, `step`, `markers`, `hist`, `band`, `bar`, `cells`, `contour`, `wedge`).
 * **Record** (`mneme/record/1`):
-  * stage: `generated`, `read` or `extracted`
+  * stage: `generated`, `read` or `extracted`, and for extracted items the method
+    (`direct` from the drawing, `estimated` from the look; a vocabulary that grows, `mneme methods`)
   * producer (tool, version, run, agent, operator) and sources (documents with page and figure,
     generator runs, datasets, other items), plus links to other items
   * sign-off tags (any number, each with who and when), confidentiality level (`open`,
@@ -67,7 +68,7 @@ mneme classify some.mneme.json restricted --group itk-pixel --by a.person
 mneme convert some.mneme.json some.mneme.parquet           # same id
 mneme catalogue add cat.sqlite tests/conformance
 mneme catalogue search cat.sqlite "charge" --signoff truth-checked
-mneme catalogue search cat.sqlite --stage extracted --group itk-pixel
+mneme catalogue search cat.sqlite --stage extracted --method direct --group itk-pixel
 mneme schema record                                        # JSON Schema
 python tools/build_site.py --out _site/                    # the site, locally
 ```
@@ -80,7 +81,7 @@ desc = PlotDescription(kind="hist1d",
                        panels=[Panel(x=Axis("Q [ke]", "deposited charge", "Q", "ke"), y=Axis("Entries"))],
                        series=[Series("single muons", "hist")])
 item = mneme.plot_item(desc, {"series": [0, 0], "x_lo": [0, 2.4], "x_hi": [2.4, 4.8], "y": [219, 204]},
-                       stage="extracted", producer={"tool": "lynceus", "version": "0.1.0"},
+                       stage="extracted", method="direct", producer={"tool": "lynceus", "version": "0.1.0"},
                        sources=[{"kind": "document", "id": "arXiv:2601.00001", "locator": {"page": 4, "figure": "3"}}],
                        confidentiality={"level": "internal", "groups": ["itk-pixel"]})
 item = item.signoff("extraction-reviewed", by="a.person")

@@ -18,6 +18,13 @@
         "content_schema": {"type": "string"},
         "stage": {"enum": ["generated", "read", "extracted"]},
         "created": {"$ref": "#/$defs/time"},
+        "method": {
+          "type": "object",
+          "description": "How the numbers were obtained. Required for extracted items. Vocabulary per stage (grows over time): extracted = direct | estimated.",
+          "required": ["name"],
+          "additionalProperties": false,
+          "properties": {"name": {"type": "string"}, "detail": {"type": "string"}}
+        },
         "title": {"type": "string"},
         "producer": {
           "type": "object",

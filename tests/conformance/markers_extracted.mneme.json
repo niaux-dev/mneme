@@ -25,6 +25,10 @@
      }
     }
    ],
+   "method": {
+    "name": "direct",
+    "detail": "vector PDF, axes calibrated from tick labels"
+   },
    "title": "Residual width vs pT"
   },
   "labels": {
@@ -80,8 +84,8 @@
      "licence": null,
      "retention": null
     },
-    "prev": "sha256:64212259be1dff86043b77d7f3d1200838d45b70fb63a6d2c313431a4c276c47",
-    "hash": "sha256:f867bdb14bc875f89a311d7328fed781f4847b48db4de5852b21590e186dc029"
+    "prev": "sha256:bf613601485faada8fdd5063e1a3f82a202a87e5d9e586aca3a486e22ed4973d",
+    "hash": "sha256:d6113abab15eefc9999faf9f8a82877b079dd4d4af688b74ee4a3ce9a87cc410"
    },
    {
     "seq": 1,
@@ -92,8 +96,8 @@
      "rel": "compared_with",
      "target": "mneme:sha256:d6424b218aaf7a6c43856d2120c5b2fdda460f27881a8fa69c570d3a1def09ae"
     },
-    "prev": "sha256:f867bdb14bc875f89a311d7328fed781f4847b48db4de5852b21590e186dc029",
-    "hash": "sha256:138729eda2069e57046f11851da1115c4bf73d3f03fe317b5899f5411719eb67"
+    "prev": "sha256:d6113abab15eefc9999faf9f8a82877b079dd4d4af688b74ee4a3ce9a87cc410",
+    "hash": "sha256:6be539a0d67fe02cd137594e60ad55be93acdf4f90e03b2609bee1eda17ceaf8"
    },
    {
     "seq": 2,
@@ -104,8 +108,8 @@
      "tag": "extraction-reviewed",
      "role": "tracking convener"
     },
-    "prev": "sha256:138729eda2069e57046f11851da1115c4bf73d3f03fe317b5899f5411719eb67",
-    "hash": "sha256:667a793884986819a6b59a8cc086e63191f5ef7ec435a7d3fab187ba66831287"
+    "prev": "sha256:6be539a0d67fe02cd137594e60ad55be93acdf4f90e03b2609bee1eda17ceaf8",
+    "hash": "sha256:8676d82473274e77f0be1e74dc42fb66061b4324f13e0d1cd037b9fb747d65bd"
    },
    {
     "seq": 3,
@@ -117,8 +121,8 @@
      "role": "project leader",
      "note": "for TDR"
     },
-    "prev": "sha256:667a793884986819a6b59a8cc086e63191f5ef7ec435a7d3fab187ba66831287",
-    "hash": "sha256:9755a420e2feed229a942535f501c5b608416615b364eb3a90b4fde657ff90cf"
+    "prev": "sha256:8676d82473274e77f0be1e74dc42fb66061b4324f13e0d1cd037b9fb747d65bd",
+    "hash": "sha256:028e286421725e58a2e88451c1915ee1be97070efb021fb89ec3af2672a6db11"
    }
   ]
  },

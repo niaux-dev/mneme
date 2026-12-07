@@ -50,6 +50,21 @@ def test_search_filters(cat, expected):
     assert ids(cat.search(source="perdix@7")) == {e["hist1d_generated"]}
     assert ids(cat.search(linked_to=e["line_generated"], all_access=True)) == {e["markers_extracted"]}
     assert ids(cat.search(kind="pie", producer="perdix")) == {e["pie_generated"]}
+    assert ids(cat.search(method="direct", all_access=True)) == {e["markers_extracted"]}
+    assert ids(cat.search(method="estimated", all_access=True)) == set()
+    assert ids(cat.search("tick", all_access=True)) == {e["markers_extracted"]}   # method detail
+
+
+def test_old_catalogue_is_refused(tmp_path):
+    import sqlite3
+    db = tmp_path / "old.sqlite"
+    con = sqlite3.connect(db)
+    con.execute("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+    con.execute("INSERT INTO meta VALUES ('schema_version', '1')")
+    con.commit()
+    con.close()
+    with pytest.raises(CatalogueError, match="schema 1"):
+        Catalogue(db)
 
 
 def test_catalogue_record_is_newer_than_file(tmp_path):

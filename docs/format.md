@@ -101,6 +101,7 @@ readers reject a description that is not in normal form).
  "id": "mneme:sha256:…",
  "core": {"type": "plot", "content_schema": "mneme/plot/1", "stage": "extracted",
           "created": "2026-12-07T09:00:00Z", "title": "…",
+          "method": {"name": "direct", "detail": "vector PDF, axes calibrated from tick labels"},
           "producer": {"tool": "lynceus", "version": "0.1.0", "run": "…", "agent": "…", "operator": "…"},
           "sources": [{"kind": "document", "id": "ITK-TB-2026-004", "uri": "…", "hash": "sha256:…",
                        "locator": {"page": 12, "figure": "7"}}]},
@@ -117,6 +118,19 @@ readers reject a description that is not in normal form).
 * `stage`: `generated` (numbers made by a generator, known truth), `read` (numbers taken as
   published in machine-readable form, e.g. a HEPData table or the document's own data),
   `extracted` (numbers recovered from a figure by an extractor or a person).
+* `method`: how the numbers were obtained, `{"name": …, "detail": …}` with free-text `detail`.
+  The names are a vocabulary per stage that grows over time (adding one is a minor change: one
+  entry in `METHODS` in Python and Rust and a row here; `mneme methods` lists them). Extracted
+  items must name one; the other stages have none yet and carry no method.
+
+  | Stage | Method | Meaning |
+  |---|---|---|
+  | extracted | `direct` | computed from the figure's own drawing (vector coordinates through the axis calibration); exact up to drawing precision |
+  | extracted | `estimated` | estimated from how the figure looks (raster digitising, reading by eye, a model's estimate); approximate |
+
+  The method is part of the core, so it is covered by the record chain, and the catalogue can
+  filter on it (`search(method="direct")`). It is not part of the content hash: the same numbers
+  have the same id however they were obtained.
 * `producer`: the tool and version; optionally the run, the agent (model) and the operator.
 * `sources`: where it came from. `kind` is `document` (id, uri, hash of the document, locator
   such as page and figure), `item` (another Mneme item, by id), `generator` (tool, version, seed),
@@ -181,8 +195,8 @@ Most plots in papers are small, so most items will be JSON.
 
 ## Catalogue
 
-One SQLite file (`mneme catalogue …`, `mneme.Catalogue`). Tables: `items` (one row per id with
-type, kind, stage, level, producer, title, data hash, head and the full record and description),
+One SQLite file (`mneme catalogue …`, `mneme.Catalogue`), catalogue schema version 2 (an older
+file is refused; re-index it). Tables: `items` (one row per id with type, kind, stage, method, level, producer, title, data hash, head and the full record and description),
 `locations` (every known copy of an item file), `access_groups`, `signoffs`, `sources`, `links`,
 and an FTS5 full-text index over titles, axis labels and quantities, series names, sources and
 tags. Rules:
@@ -191,7 +205,7 @@ tags. Rules:
   a different history for the same id is a conflict (also when the same numbers are made twice
   with different records).
 * `amend` appends a log entry to the catalogue's record (the system of record for sign-off).
-* `search(text, kind, stage, level, signoffs, producer, source, linked_to, viewer_groups)`.
+* `search(text, kind, stage, method, level, signoffs, producer, source, linked_to, viewer_groups)`.
   Internal and restricted items are visible only to viewers in one of their groups.
 * Confidentiality inheritance: an item made from a catalogued item (source `item`, or link
   `derived_from` / `extracted_from`) may not be less confidential than it, nor open it to new

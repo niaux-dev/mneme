@@ -84,3 +84,29 @@ def test_new_record_checks():
     with pytest.raises(RecordError, match="source kind"):
         R.new_record("i", type="plot", content_schema="s", stage="read", producer={"tool": "t"},
                      sources=[{"kind": "rumour"}], confidentiality={"level": "open"})
+
+
+def test_method_vocabulary():
+    from conftest import make_line
+    with pytest.raises(RecordError, match="needs a method"):
+        make_line(stage="extracted")
+    with pytest.raises(RecordError, match="not a extracted method"):
+        make_line(stage="extracted", method="guessed")
+    with pytest.raises(RecordError, match="not a read method"):
+        make_line(stage="read", method="direct")
+    it = make_line(stage="extracted", method="estimated: raster, by eye")
+    assert it.record["core"]["method"] == {"name": "estimated", "detail": "raster, by eye"}
+    d = make_line(stage="extracted", method={"name": "direct"})
+    assert d.id == it.id                       # method is provenance, not content
+    assert set(R.METHODS["extracted"]) >= {"direct", "estimated"}
+
+
+def test_method_is_part_of_the_verified_core():
+    from conftest import make_line
+    rec = copy.deepcopy(make_line(stage="extracted", method="estimated").record)
+    rec["core"]["method"]["name"] = "direct"
+    with pytest.raises(RecordError, match="does not chain"):
+        R.verify(rec)
+    del rec["core"]["method"]
+    with pytest.raises(RecordError, match="needs a method"):
+        R.verify(rec)
