@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://niaux-dev.github.io/mneme/schemas/file-1.json",
+  "title": "mneme/file/1 (JSON form)",
+  "description": "A whole item in one JSON file: record, description and columnar data. The Parquet form carries the same record and description in its key-value metadata (mneme.format, mneme.record, mneme.description).",
+  "type": "object",
+  "required": ["mneme", "record", "description", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "mneme": {"const": "mneme/file/1"},
+    "record": {"$ref": "record-1.json"},
+    "description": {"$ref": "plot-1.json"},
+    "data": {
+      "type": "object",
+      "required": ["series"],
+      "additionalProperties": false,
+      "properties": {
+        "series": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "label": {"type": "array", "items": {"type": ["string", "null"]}},
+        "x": {"$ref": "#/$defs/floats"}, "x_lo": {"$ref": "#/$defs/floats"}, "x_hi": {"$ref": "#/$defs/floats"},
+        "y": {"$ref": "#/$defs/floats"}, "y_lo": {"$ref": "#/$defs/floats"}, "y_hi": {"$ref": "#/$defs/floats"},
+        "z": {"$ref": "#/$defs/floats"},
+        "ex_lo": {"$ref": "#/$defs/floats"}, "ex_hi": {"$ref": "#/$defs/floats"},
+        "ey_lo": {"$ref": "#/$defs/floats"}, "ey_hi": {"$ref": "#/$defs/floats"}
+      }
+    }
+  },
+  "$defs": {
+    "floats": {"type": "array", "items": {"type": ["number", "null"]}}
+  }
+}

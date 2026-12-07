@@ -1,0 +1,99 @@
+{
+ "mneme": "mneme/file/1",
+ "record": {
+  "schema": "mneme/record/1",
+  "id": "mneme:sha256:7a4d0d4bad76ad0740a79fb1c5b75ad4e976b085ce8ebc9b39c3e0db69daee4e",
+  "core": {
+   "type": "plot",
+   "content_schema": "mneme/plot/1",
+   "stage": "generated",
+   "created": "2026-12-07T09:00:00Z",
+   "producer": {
+    "tool": "perdix",
+    "version": "0.1.0"
+   },
+   "sources": []
+  },
+  "labels": {
+   "confidentiality": {
+    "level": "open",
+    "groups": []
+   },
+   "signoffs": [],
+   "links": [],
+   "licence": null,
+   "retention": null
+  },
+  "log": [
+   {
+    "seq": 0,
+    "at": "2026-12-07T09:00:00Z",
+    "by": "perdix",
+    "action": "create",
+    "data": {
+     "confidentiality": {
+      "level": "open",
+      "groups": []
+     },
+     "signoffs": [],
+     "links": [],
+     "licence": null,
+     "retention": null
+    },
+    "prev": "sha256:c8d8eb30680dc4458842443b3013e94589baebf753284d990de9e56a817dec81",
+    "hash": "sha256:6ee140d38248c1446132c6757bb8aa70d53b6b46e2c18ecbfbe20eac4dd5d9a5"
+   }
+  ]
+ },
+ "description": {
+  "schema": "mneme/plot/1",
+  "kind": "twin_y",
+  "panels": [
+   {
+    "x": {
+     "label": "bias [V]",
+     "quantity": "bias voltage",
+     "symbol": "V",
+     "unit": "V",
+     "scale": "linear"
+    },
+    "y": {
+     "label": "leakage [µA]",
+     "quantity": "leakage current",
+     "symbol": "I",
+     "unit": "µA",
+     "scale": "linear"
+    },
+    "y2": {
+     "label": "noise [e]",
+     "quantity": "noise",
+     "symbol": "ENC",
+     "unit": "e",
+     "scale": "linear"
+    }
+   }
+  ],
+  "series": [
+   {
+    "name": "left",
+    "mark": "line",
+    "panel": 0,
+    "y_axis": "y",
+    "style": {}
+   },
+   {
+    "name": "right",
+    "mark": "step",
+    "panel": 0,
+    "y_axis": "y2",
+    "style": {}
+   }
+  ],
+  "extra": {}
+ },
+ "data": {
+  "series": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  "x": [0.1, 0.6799999999999999, 1.26, 1.8399999999999999, 2.42, 3.0, 3.5799999999999996, 4.159999999999999, 4.739999999999999, 5.319999999999999, 5.8999999999999995, 6.4799999999999995, 7.059999999999999, 7.639999999999999, 8.219999999999999, 8.799999999999999, 9.379999999999999, 9.959999999999999, 0.1, 0.6799999999999999, 1.26, 1.8399999999999999, 2.42, 3.0, 3.5799999999999996, 4.159999999999999, 4.739999999999999, 5.319999999999999, 5.8999999999999995, 6.4799999999999995, 7.059999999999999, 7.639999999999999, 8.219999999999999, 8.799999999999999, 9.379999999999999, 9.959999999999999],
+  "y": [56.2, 57.36, 58.52, 59.68, 60.84, 62.0, 63.16, 64.32, 65.48, 66.64, 67.8, 68.96, 70.12, 71.28, 72.44, 73.6, 74.76, 75.92, 8.37, 8.196, 8.022, 7.848, 7.674, 7.5, 7.326, 7.152, 6.978, 6.804, 6.63, 6.456, 6.282, 6.108, 5.934, 5.76, 5.586, 5.412]
+ }
+}

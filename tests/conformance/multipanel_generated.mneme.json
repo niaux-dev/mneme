@@ -1,0 +1,98 @@
+{
+ "mneme": "mneme/file/1",
+ "record": {
+  "schema": "mneme/record/1",
+  "id": "mneme:sha256:bbfe769b8e71b9f7f222da022468432ce2de9397a77d8a385d9622d554423d42",
+  "core": {
+   "type": "plot",
+   "content_schema": "mneme/plot/1",
+   "stage": "generated",
+   "created": "2026-12-07T09:00:00Z",
+   "producer": {
+    "tool": "perdix",
+    "version": "0.1.0"
+   },
+   "sources": []
+  },
+  "labels": {
+   "confidentiality": {
+    "level": "open",
+    "groups": []
+   },
+   "signoffs": [],
+   "links": [],
+   "licence": null,
+   "retention": null
+  },
+  "log": [
+   {
+    "seq": 0,
+    "at": "2026-12-07T09:00:00Z",
+    "by": "perdix",
+    "action": "create",
+    "data": {
+     "confidentiality": {
+      "level": "open",
+      "groups": []
+     },
+     "signoffs": [],
+     "links": [],
+     "licence": null,
+     "retention": null
+    },
+    "prev": "sha256:4c6b0e7786e80e65a79f1896caa40029be47ab831ba7bb1adbd21b3d3b958759",
+    "hash": "sha256:75b99c8c57790eac51fa1cafd856334166037b27c08026fe65131ac14d29832c"
+   }
+  ]
+ },
+ "description": {
+  "schema": "mneme/plot/1",
+  "kind": "multipanel",
+  "panels": [
+   {
+    "x": {
+     "label": "p [GeV]",
+     "scale": "linear"
+    },
+    "y": {
+     "label": "σ [µm]",
+     "scale": "linear"
+    },
+    "label": "(a)"
+   },
+   {
+    "x": {
+     "label": "p [GeV]",
+     "scale": "linear"
+    },
+    "y": {
+     "label": "ε [%]",
+     "scale": "linear"
+    },
+    "label": "(b)"
+   }
+  ],
+  "series": [
+   {
+    "name": "pitch 50 um",
+    "mark": "line",
+    "panel": 0,
+    "y_axis": "y",
+    "style": {}
+   },
+   {
+    "name": "pitch 50 um",
+    "mark": "markers",
+    "panel": 1,
+    "y_axis": "y",
+    "style": {}
+   }
+  ],
+  "extra": {}
+ },
+ "data": {
+  "series": [0, 0, 0, 0, 1, 1, 1, 1],
+  "x": [1.0, 2.0, 4.0, 8.0, 1.0, 2.0, 4.0, 8.0],
+  "y": [160.0, 110.0, 85.0, 72.5, 98.5, 99.0, 99.2, 99.3]
+ }
+}

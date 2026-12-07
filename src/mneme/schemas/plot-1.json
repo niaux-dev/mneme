@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://niaux-dev.github.io/mneme/schemas/plot-1.json",
+  "title": "mneme/plot/1",
+  "description": "What a plot shows: panels with axes, and series with the mark they are drawn as. The numbers are in the item's data table.",
+  "type": "object",
+  "required": ["schema", "kind", "panels", "series", "extra"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "mneme/plot/1"},
+    "kind": {"type": "string", "minLength": 1},
+    "title": {"type": "string"},
+    "caption": {"type": "string"},
+    "panels": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/panel"}},
+    "series": {"type": "array", "items": {"$ref": "#/$defs/series"}},
+    "extra": {"type": "object"}
+  },
+  "$defs": {
+    "axis": {
+      "type": "object",
+      "required": ["label", "scale"],
+      "additionalProperties": false,
+      "properties": {
+        "label": {"type": "string"},
+        "quantity": {"type": "string"},
+        "symbol": {"type": "string"},
+        "unit": {"type": "string"},
+        "scale": {"enum": ["linear", "log", "category"]},
+        "lim": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "categories": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "panel": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "x": {"$ref": "#/$defs/axis"},
+        "y": {"$ref": "#/$defs/axis"},
+        "y2": {"$ref": "#/$defs/axis"},
+        "label": {"type": "string"}
+      }
+    },
+    "series": {
+      "type": "object",
+      "required": ["name", "mark", "panel", "y_axis", "style"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "mark": {"enum": ["line", "step", "markers", "hist", "band", "bar", "cells", "contour", "wedge"]},
+        "panel": {"type": "integer", "minimum": 0},
+        "y_axis": {"enum": ["y", "y2"]},
+        "style": {"type": "object"}
+      }
+    }
+  }
+}

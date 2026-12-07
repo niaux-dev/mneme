@@ -1,0 +1,81 @@
+{
+ "mneme": "mneme/file/1",
+ "record": {
+  "schema": "mneme/record/1",
+  "id": "mneme:sha256:8ac06876dab78b179dd8707b1214bf0d98f9ab1476b0df1945b539fcfe70b406",
+  "core": {
+   "type": "plot",
+   "content_schema": "mneme/plot/1",
+   "stage": "generated",
+   "created": "2026-12-07T09:00:00Z",
+   "producer": {
+    "tool": "perdix",
+    "version": "0.1.0"
+   },
+   "sources": [],
+   "title": "Reconstruction time share"
+  },
+  "labels": {
+   "confidentiality": {
+    "level": "open",
+    "groups": []
+   },
+   "signoffs": [],
+   "links": [],
+   "licence": null,
+   "retention": null
+  },
+  "log": [
+   {
+    "seq": 0,
+    "at": "2026-12-07T09:00:00Z",
+    "by": "perdix",
+    "action": "create",
+    "data": {
+     "confidentiality": {
+      "level": "open",
+      "groups": []
+     },
+     "signoffs": [],
+     "links": [],
+     "licence": null,
+     "retention": null
+    },
+    "prev": "sha256:29a86a2e5b6053dfa732430c59451533d46f7976f731cb9f7f748fe25436b243",
+    "hash": "sha256:068bd69b815b804a9181002402ea3b25dab8db6b64eb626eccf34070cabb5e67"
+   }
+  ]
+ },
+ "description": {
+  "schema": "mneme/plot/1",
+  "kind": "pie",
+  "panels": [
+   {
+    "x": {
+     "label": "",
+     "scale": "linear"
+    },
+    "y": {
+     "label": "",
+     "scale": "linear"
+    }
+   }
+  ],
+  "series": [
+   {
+    "name": "time share",
+    "mark": "wedge",
+    "panel": 0,
+    "y_axis": "y",
+    "style": {}
+   }
+  ],
+  "title": "Reconstruction time share",
+  "extra": {}
+ },
+ "data": {
+  "series": [0, 0, 0, 0],
+  "label": ["seeding", "track finding", "ambiguity resolution", "clustering"],
+  "y": [0.715, 0.353, 0.278, 0.243]
+ }
+}

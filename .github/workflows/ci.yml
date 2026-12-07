@@ -1,0 +1,110 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  python:
+    name: python (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Examples verify
+        run: mneme verify tests/conformance
+
+  rust:
+    name: rust (fmt, clippy, tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+
+  cross:
+    name: Rust writes, Python reads
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: pip install -e .
+      - name: Rust rewrites every example as JSON and Parquet
+        run: |
+          mkdir -p /tmp/rs
+          for f in tests/conformance/*.mneme.json; do
+            b=$(basename "$f" .mneme.json)
+            cargo run -q --locked --example convert -- "$f" "/tmp/rs/$b.mneme.json"
+            cargo run -q --locked --example convert -- "$f" "/tmp/rs/$b.mneme.parquet"
+          done
+      - name: Python verifies them with the same ids
+        run: |
+          mneme verify /tmp/rs
+          python - <<'PY'
+          import json, mneme
+          exp = json.load(open("tests/conformance/expected.json"))["items"]
+          for name, e in exp.items():
+              for fmt in ("json", "parquet"):
+                  item = mneme.read(f"/tmp/rs/{name}.mneme.{fmt}")
+                  assert item.id == e["id"] and item.record["log"][-1]["hash"] == e["head"], (name, fmt)
+          print("ok", len(exp), "items")
+          PY
+
+  pages:
+    name: site (GitHub Pages)
+    needs: [python, rust, cross]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - name: Build the site
+        run: >
+          python tools/build_site.py --out _site/
+          --commit "$GITHUB_SHA"
+          --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site/
+      - id: deploy
+        uses: actions/deploy-pages@v4

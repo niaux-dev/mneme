@@ -1,0 +1,183 @@
+{
+ "mneme": "mneme/file/1",
+ "record": {
+  "schema": "mneme/record/1",
+  "id": "mneme:sha256:6de768dad6850a1fff948ca8c7acea28e8aad4190e4c65ecd2422cde5b8dda9f",
+  "core": {
+   "type": "plot",
+   "content_schema": "mneme/plot/1",
+   "stage": "extracted",
+   "created": "2026-12-07T09:00:00Z",
+   "producer": {
+    "tool": "lynceus",
+    "version": "0.1.0",
+    "run": "eval-2026-12-07"
+   },
+   "sources": [
+    {
+     "kind": "document",
+     "id": "ITK-TB-2026-004",
+     "uri": "https://example.org/notes/ITK-TB-2026-004.pdf",
+     "hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+     "locator": {
+      "page": 12,
+      "figure": "7"
+     }
+    }
+   ],
+   "title": "Residual width vs pT"
+  },
+  "labels": {
+   "confidentiality": {
+    "level": "internal",
+    "groups": [
+     "itk-pixel",
+     "itk-strips"
+    ]
+   },
+   "signoffs": [
+    {
+     "tag": "extraction-reviewed",
+     "by": "a.reviewer",
+     "at": "2026-12-07T10:30:00Z",
+     "seq": 2,
+     "role": "tracking convener"
+    },
+    {
+     "tag": "approved",
+     "by": "b.approver",
+     "at": "2026-12-08T08:15:00Z",
+     "seq": 3,
+     "role": "project leader",
+     "note": "for TDR"
+    }
+   ],
+   "links": [
+    {
+     "rel": "compared_with",
+     "target": "mneme:sha256:d6424b218aaf7a6c43856d2120c5b2fdda460f27881a8fa69c570d3a1def09ae"
+    }
+   ],
+   "licence": null,
+   "retention": null
+  },
+  "log": [
+   {
+    "seq": 0,
+    "at": "2026-12-07T09:00:00Z",
+    "by": "lynceus",
+    "action": "create",
+    "data": {
+     "confidentiality": {
+      "level": "internal",
+      "groups": [
+       "itk-pixel",
+       "itk-strips"
+      ]
+     },
+     "signoffs": [],
+     "links": [],
+     "licence": null,
+     "retention": null
+    },
+    "prev": "sha256:64212259be1dff86043b77d7f3d1200838d45b70fb63a6d2c313431a4c276c47",
+    "hash": "sha256:f867bdb14bc875f89a311d7328fed781f4847b48db4de5852b21590e186dc029"
+   },
+   {
+    "seq": 1,
+    "at": "2026-12-07T10:30:00Z",
+    "by": "lynceus-eval",
+    "action": "link",
+    "data": {
+     "rel": "compared_with",
+     "target": "mneme:sha256:d6424b218aaf7a6c43856d2120c5b2fdda460f27881a8fa69c570d3a1def09ae"
+    },
+    "prev": "sha256:f867bdb14bc875f89a311d7328fed781f4847b48db4de5852b21590e186dc029",
+    "hash": "sha256:138729eda2069e57046f11851da1115c4bf73d3f03fe317b5899f5411719eb67"
+   },
+   {
+    "seq": 2,
+    "at": "2026-12-07T10:30:00Z",
+    "by": "a.reviewer",
+    "action": "signoff",
+    "data": {
+     "tag": "extraction-reviewed",
+     "role": "tracking convener"
+    },
+    "prev": "sha256:138729eda2069e57046f11851da1115c4bf73d3f03fe317b5899f5411719eb67",
+    "hash": "sha256:667a793884986819a6b59a8cc086e63191f5ef7ec435a7d3fab187ba66831287"
+   },
+   {
+    "seq": 3,
+    "at": "2026-12-08T08:15:00Z",
+    "by": "b.approver",
+    "action": "signoff",
+    "data": {
+     "tag": "approved",
+     "role": "project leader",
+     "note": "for TDR"
+    },
+    "prev": "sha256:667a793884986819a6b59a8cc086e63191f5ef7ec435a7d3fab187ba66831287",
+    "hash": "sha256:9755a420e2feed229a942535f501c5b608416615b364eb3a90b4fde657ff90cf"
+   }
+  ]
+ },
+ "description": {
+  "schema": "mneme/plot/1",
+  "kind": "markers",
+  "panels": [
+   {
+    "x": {
+     "label": "p_T [GeV]",
+     "quantity": "transverse momentum",
+     "symbol": "p_T",
+     "unit": "GeV",
+     "scale": "log",
+     "lim": [
+      5.0,
+      100.0
+     ]
+    },
+    "y": {
+     "label": "σ(d0) [µm]",
+     "quantity": "transverse impact parameter resolution",
+     "symbol": "σ(d0)",
+     "unit": "µm",
+     "scale": "linear"
+    }
+   }
+  ],
+  "series": [
+   {
+    "name": "data",
+    "mark": "markers",
+    "panel": 0,
+    "y_axis": "y",
+    "style": {
+     "marker": "o"
+    }
+   },
+   {
+    "name": "simulation",
+    "mark": "band",
+    "panel": 0,
+    "y_axis": "y",
+    "style": {
+     "alpha": 0.3
+    }
+   }
+  ],
+  "title": "Residual width vs pT",
+  "caption": "Extracted from Fig. 7 of the test-beam note.",
+  "extra": {}
+ },
+ "data": {
+  "series": [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1],
+  "x": [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0],
+  "y": [11.0, 8.0, 7.0, 6.5, 6.2, 6.0, null, null, null, null, null, null],
+  "y_lo": [null, null, null, null, null, null, 10.4, 7.4, 6.4, 5.9, 5.6000000000000005, 5.4],
+  "y_hi": [null, null, null, null, null, null, 11.6, 8.6, 7.6, 7.1, 6.8, 6.6],
+  "ey_lo": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, null, null, null, null, null, null],
+  "ey_hi": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, null, null, null, null, null, null]
+ }
+}
