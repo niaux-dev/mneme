@@ -161,7 +161,10 @@ def _chips(item: mneme.Item) -> str:
         (f' · {_e(", ".join(conf["groups"]))}' if conf["groups"] else "") + "</span>"
     tags = "".join(f'<span class="chip tag" title="{_e(s["by"])} at {_e(s["at"])}">✓ {_e(s["tag"])}</span>'
                    for s in lab["signoffs"])
-    return f'<span class="chip stage">{_e(core["stage"])}</span>{level}{tags}'
+    m = core.get("method")
+    stage = _e(core["stage"]) + (f' · {_e(m["name"])}' if m else "")
+    title = f' title="{_e(m.get("detail", ""))}"' if m else ""
+    return f'<span class="chip stage"{title}>{stage}</span>{level}{tags}'
 
 
 def _source(s: dict) -> str:
@@ -323,6 +326,7 @@ footer .inner {{ max-width:1240px; margin:0 auto; padding:16px 24px; }}
   <div class="part"><h3>Description</h3><p>What was drawn: panels and axes (quantity, unit, scale,
     limits) and series with their mark (line, markers, hist, band, bar, cells, contour, wedge).</p></div>
   <div class="part"><h3>Record</h3><ul><li>stage: generated, read or extracted</li>
+    <li>method: how the numbers were obtained (extracted: direct or estimated)</li>
     <li>producer, sources, links to other items</li><li>sign-off tags, confidentiality and access groups</li>
     <li>an append-only, hash-chained log of every change</li></ul></div>
 </div>

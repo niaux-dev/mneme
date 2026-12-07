@@ -9,6 +9,13 @@ use crate::canon::json_hash;
 
 pub const RECORD_SCHEMA: &str = "mneme/record/1";
 pub const STAGES: &[&str] = &["generated", "read", "extracted"];
+/// How the numbers were obtained, per stage (`core.method.name`). A vocabulary that grows; keep
+/// it equal to `METHODS` in `src/mneme/record.py`. Extracted items must name one.
+pub const METHODS: &[(&str, &[&str])] = &[
+    ("extracted", &["direct", "estimated"]),
+    ("read", &[]),
+    ("generated", &[]),
+];
 pub const LEVELS: &[&str] = &["open", "internal", "restricted"];
 pub const SOURCE_KINDS: &[&str] = &["item", "document", "generator", "dataset", "other"];
 pub const LINK_RELS: &[&str] = &[
@@ -28,6 +35,36 @@ fn err<T>(msg: impl Into<String>) -> Result<T, Error> {
 
 fn s<'a>(v: &'a Value, k: &str) -> Option<&'a str> {
     v.get(k).and_then(Value::as_str)
+}
+
+/// Check `core.method` against the vocabulary of the stage.
+pub fn check_method(stage: &str, method: Option<&Value>) -> Result<(), Error> {
+    let vocab = METHODS
+        .iter()
+        .find(|(st, _)| *st == stage)
+        .map(|(_, v)| *v)
+        .unwrap_or(&[]);
+    let Some(m) = method else {
+        return if stage == "extracted" {
+            err("an extracted item needs a method")
+        } else {
+            Ok(())
+        };
+    };
+    let Some(obj) = m.as_object() else {
+        return err("method is {\"name\": .., \"detail\": ..}");
+    };
+    if obj.keys().any(|k| k != "name" && k != "detail") {
+        return err("method is {\"name\": .., \"detail\": ..}");
+    }
+    let name = s(m, "name").unwrap_or("");
+    if !vocab.contains(&name) {
+        return err(format!("method {name:?} is not a {stage} method"));
+    }
+    if obj.get("detail").is_some_and(|d| !d.is_string()) {
+        return err("method detail is free text");
+    }
+    Ok(())
 }
 
 pub fn empty_labels() -> Value {
@@ -230,6 +267,9 @@ pub fn head(rec: &Value) -> Option<&str> {
 pub struct Origin {
     /// "generated", "read" or "extracted"
     pub stage: String,
+    /// How the numbers were obtained: {"name": "direct" | "estimated", "detail": ".."};
+    /// required for extracted items, see [`METHODS`].
+    pub method: Option<Value>,
     /// {"tool": .., "version": .., "run": .., "agent": .., "operator": ..}
     pub producer: Value,
     /// [{"kind": "document" | "item" | "generator" | "dataset" | "other", ..}]
@@ -251,6 +291,7 @@ pub fn new_record(item_id: &str, content_schema: &str, o: &Origin) -> Result<Val
     let Some(tool) = s(&o.producer, "tool").filter(|t| !t.is_empty()) else {
         return err("producer needs a 'tool'");
     };
+    check_method(&o.stage, o.method.as_ref())?;
     for src in &o.sources {
         if !SOURCE_KINDS.contains(&s(src, "kind").unwrap_or("")) {
             return err("unknown source kind");
@@ -262,6 +303,9 @@ pub fn new_record(item_id: &str, content_schema: &str, o: &Origin) -> Result<Val
     }
     let mut core = json!({"type": "plot", "content_schema": content_schema, "stage": o.stage,
                           "created": o.at, "producer": o.producer, "sources": o.sources});
+    if let Some(m) = &o.method {
+        core["method"] = m.clone();
+    }
     if let Some(t) = o.title.as_deref().filter(|t| !t.is_empty()) {
         core["title"] = json!(t);
     }

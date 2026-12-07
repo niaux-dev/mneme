@@ -86,6 +86,7 @@ def markers_extracted(truth_id: str):
             "y_hi": [None] * 6 + [v + 0.6 for v in y]}
     item = mneme.plot_item(
         desc, data, stage="extracted", producer={**LYNCEUS, "run": "eval-2026-12-07"},
+        method={"name": "direct", "detail": "vector PDF, axes calibrated from tick labels"},
         sources=[{"kind": "document", "id": "ITK-TB-2026-004", "uri": "https://example.org/notes/ITK-TB-2026-004.pdf",
                   "hash": "sha256:" + "0" * 64, "locator": {"page": 12, "figure": "7"}}],
         confidentiality={"level": "internal", "groups": ["itk-pixel", "itk-strips"]}, at=T0)

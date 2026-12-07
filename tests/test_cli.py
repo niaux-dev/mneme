@@ -26,3 +26,6 @@ def test_cli(tmp_path, capsys, expected):
     assert [r["kind"] for r in rows] == ["pie"]
     assert main(["catalogue", "show", db, rows[0]["id"]]) == 0
     assert main(["schema", "record"]) == 0
+    capsys.readouterr()
+    assert main(["methods"]) == 0
+    assert "estimated" in capsys.readouterr().out

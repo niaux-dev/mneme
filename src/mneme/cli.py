@@ -17,7 +17,7 @@ def _summary(item) -> dict:
     r = item.record
     lab = r["labels"]
     return {"id": item.id, "type": r["core"]["type"], "kind": item.description.get("kind"),
-            "stage": r["core"]["stage"], "producer": r["core"]["producer"],
+            "stage": r["core"]["stage"], "method": r["core"].get("method"), "producer": r["core"]["producer"],
             "sources": r["core"]["sources"], "confidentiality": lab["confidentiality"],
             "signoffs": [f"{s['tag']} ({s['by']})" for s in lab["signoffs"]], "links": lab["links"],
             "licence": lab["licence"], "retention": lab["retention"], "rows": item.n_rows,
@@ -64,6 +64,8 @@ def main(argv=None) -> int:
     p.add_argument("--group", action="append", default=[])
     p.add_argument("--by", required=True)
 
+    sub.add_parser("methods", help="list the method vocabulary per stage")
+
     p = sub.add_parser("schema", help="print a JSON Schema")
     p.add_argument("name", choices=NAMES)
 
@@ -76,6 +78,7 @@ def main(argv=None) -> int:
     p.add_argument("text", nargs="?")
     p.add_argument("--kind")
     p.add_argument("--stage")
+    p.add_argument("--method", help="how the numbers were obtained, e.g. direct, estimated")
     p.add_argument("--level")
     p.add_argument("--signoff", action="append", default=[])
     p.add_argument("--producer")
@@ -108,6 +111,13 @@ def main(argv=None) -> int:
         write(read(a.file).signoff(a.tag, by=a.by, role=a.role, note=a.note), a.file)
     elif a.cmd == "classify":
         write(read(a.file).classify(a.level, a.group, by=a.by), a.file)
+    elif a.cmd == "methods":
+        from .record import METHODS
+        for stage, vocab in METHODS.items():
+            for name, what in vocab.items():
+                print(f"{stage:10s} {name:10s} {what}")
+            if not vocab:
+                print(f"{stage:10s} {'-':10s} (none yet)")
     elif a.cmd == "schema":
         print(json.dumps(schema(a.name), indent=2))
     elif a.cmd == "catalogue":
@@ -116,14 +126,15 @@ def main(argv=None) -> int:
             for f in _files(a.paths):
                 print(f"{cat.add(f):9s} {f}")
         elif a.ccmd == "search":
-            rows = cat.search(a.text, kind=a.kind, stage=a.stage, level=a.level, signoffs=a.signoff,
+            rows = cat.search(a.text, kind=a.kind, stage=a.stage, method=a.method, level=a.level, signoffs=a.signoff,
                               producer=a.producer, source=a.source, linked_to=a.linked_to,
                               viewer_groups=a.group, all_access=a.all_access)
             if a.json:
                 print(json.dumps(rows, indent=2))
             for r in rows if not a.json else []:
                 tags = ",".join(r["signoffs"]) or "-"
-                print(f"{r['id'][13:29]}  {r['kind'] or '-':12s} {r['stage']:9s} {r['level']:10s} "
+                stage = r["stage"] + (f"/{r['method']}" if r["method"] else "")
+                print(f"{r['id'][13:29]}  {r['kind'] or '-':12s} {stage:19s} {r['level']:10s} "
                       f"{tags:24s} {r['title'] or ''}")
         elif a.ccmd == "show":
             rec = cat.record(a.id)

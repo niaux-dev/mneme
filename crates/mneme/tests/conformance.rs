@@ -119,6 +119,7 @@ fn make_sign_and_classify() {
     };
     let origin = Origin {
         stage: "extracted".into(),
+        method: Some(json!({"name": "estimated", "detail": "raster"})),
         producer: json!({"tool": "lynceus", "version": "0.1.0"}),
         sources: vec![json!({"kind": "document", "id": "doc-1", "locator": {"page": 3}})],
         labels: json!({"confidentiality": {"level": "internal", "groups": ["itk"]}}),
@@ -181,6 +182,7 @@ fn rules_match_python() {
     };
     let o = Origin {
         stage: "generated".into(),
+        method: None,
         producer: json!({"tool": "t"}),
         sources: vec![],
         labels: json!({"confidentiality": {"level": "open", "groups": []}}),
@@ -190,4 +192,17 @@ fn rules_match_python() {
     };
     let e = mneme::plot_item(&d, data, &o).unwrap_err().to_string();
     assert!(e.contains("needs column \"x_lo\""), "{e}");
+}
+
+#[test]
+fn method_vocabulary() {
+    let item = read(dir().join("markers_extracted.mneme.json")).unwrap();
+    assert_eq!(item.record["core"]["method"]["name"], "direct");
+    assert!(mneme::record::check_method("extracted", None).is_err());
+    assert!(mneme::record::check_method("extracted", Some(&json!({"name": "guessed"}))).is_err());
+    assert!(mneme::record::check_method("read", Some(&json!({"name": "direct"}))).is_err());
+    assert!(mneme::record::check_method("generated", None).is_ok());
+    let mut bad = item.clone();
+    bad.record["core"]["method"]["name"] = json!("estimated");
+    assert!(bad.verify().is_err());
 }

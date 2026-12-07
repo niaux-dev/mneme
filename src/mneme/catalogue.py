@@ -18,13 +18,13 @@ from pathlib import Path
 from . import record as _rec
 from .item import Item, read
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2   # 2: items.method
 
 DDL = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS items (
   id TEXT PRIMARY KEY,
-  type TEXT NOT NULL, kind TEXT, stage TEXT NOT NULL, level TEXT NOT NULL,
+  type TEXT NOT NULL, kind TEXT, stage TEXT NOT NULL, method TEXT, level TEXT NOT NULL,
   created TEXT NOT NULL, producer TEXT NOT NULL, producer_version TEXT,
   title TEXT, n_rows INTEGER, data_hash TEXT NOT NULL, head TEXT NOT NULL, n_log INTEGER NOT NULL,
   licence TEXT, retain_until TEXT,
@@ -60,7 +60,8 @@ def _text(item: Item) -> str:
     """What free-text search sees: title, kind, axes, series names, sources, tags."""
     d, core = item.description, item.record["core"]
     words = [core.get("title", ""), d.get("title", ""), d.get("caption", ""), d.get("kind", ""),
-             core["stage"], core["producer"].get("tool", "")]
+             core["stage"], core["producer"].get("tool", ""), (core.get("method") or {}).get("name", ""),
+             (core.get("method") or {}).get("detail", "")]
     for p in d.get("panels", []):
         for a in ("x", "y", "y2"):
             ax = p.get(a) or {}
@@ -134,8 +135,9 @@ class Catalogue:
         for t in ("access_groups", "signoffs", "sources", "links", "text"):
             self.db.execute(f"DELETE FROM {t} WHERE id = ?", (i,))
         self.db.execute(
-            "INSERT OR REPLACE INTO items VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            (i, core["type"], d.get("kind"), core["stage"], lab["confidentiality"]["level"],
+            "INSERT OR REPLACE INTO items VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (i, core["type"], d.get("kind"), core["stage"], (core.get("method") or {}).get("name"),
+             lab["confidentiality"]["level"],
              core["created"], core["producer"]["tool"], core["producer"].get("version"),
              core.get("title") or d.get("title"), item.n_rows, data_hash or item.data_hash(),
              _rec.head(r), len(r["log"]),
@@ -227,6 +229,7 @@ class Catalogue:
         return item
 
     def search(self, text: str | None = None, *, kind: str | None = None, stage: str | None = None,
+               method: str | None = None,
                level: str | None = None, signoffs: list[str] | tuple = (), producer: str | None = None,
                source: str | None = None, linked_to: str | None = None, viewer_groups=(),
                all_access: bool = False, limit: int = 100) -> list[dict]:
@@ -235,7 +238,8 @@ class Catalogue:
         if text:
             where.append("i.id IN (SELECT id FROM text WHERE text MATCH ?)")
             args.append(text)
-        for col, val in (("kind", kind), ("stage", stage), ("level", level), ("producer", producer)):
+        for col, val in (("kind", kind), ("stage", stage), ("method", method), ("level", level),
+                         ("producer", producer)):
             if val is not None:
                 where.append(f"i.{col} = ?")
                 args.append(val)
@@ -255,7 +259,7 @@ class Catalogue:
             where.append(f"(i.level = 'open' OR EXISTS (SELECT 1 FROM access_groups g "
                          f"WHERE g.id = i.id AND g.grp IN ({marks})))")
             args += groups
-        sql = ("SELECT i.id, i.type, i.kind, i.stage, i.level, i.created, i.producer, i.title, "
+        sql = ("SELECT i.id, i.type, i.kind, i.stage, i.method, i.level, i.created, i.producer, i.title, "
                "i.n_rows, i.head FROM items i")
         if where:
             sql += " WHERE " + " AND ".join(where)

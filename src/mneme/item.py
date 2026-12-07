@@ -90,7 +90,8 @@ class Item:
 
 
 def plot_item(description: _plot.PlotDescription | dict, data: dict, *, stage: str,
-              producer: dict, confidentiality: dict, sources: list[dict] | None = None,
+              producer: dict, confidentiality: dict, method: dict | str | None = None,
+              sources: list[dict] | None = None,
               links: list[dict] | None = None, licence: str | None = None,
               retention: dict | None = None, title: str | None = None, by: str | None = None,
               at: str | None = None) -> Item:
@@ -103,6 +104,7 @@ def plot_item(description: _plot.PlotDescription | dict, data: dict, *, stage: s
     cid = content_id(desc, _plot.columns_for_hash(cols))
     rec = _rec.new_record(cid, type="plot", content_schema=_plot.PLOT_SCHEMA, stage=stage,
                           producer=producer, sources=sources, confidentiality=confidentiality,
+                          method=method,
                           links=links, licence=licence, retention=retention,
                           title=title or description.title, by=by, at=at)
     return Item(rec, desc, cols)

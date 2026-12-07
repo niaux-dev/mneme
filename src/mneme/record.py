@@ -25,6 +25,21 @@ from .canon import json_hash
 RECORD_SCHEMA = "mneme/record/1"
 
 STAGES = ("generated", "read", "extracted")
+
+# How the numbers were obtained, per stage: core.method = {"name": <one of these>, "detail": <free text>}.
+# A vocabulary that grows: adding a method is one more entry here (and in the Rust crate and
+# docs/format.md). Extracted items must name their method; for the other stages the vocabulary is
+# still empty, so they carry none yet.
+METHODS = {
+    "extracted": {
+        "direct": "values computed from the figure's own drawing (vector coordinates through the "
+                  "axis calibration); exact up to drawing precision",
+        "estimated": "values estimated from how the figure looks (raster digitising, reading by eye, "
+                     "a model's estimate); approximate",
+    },
+    "read": {},
+    "generated": {},
+}
 LEVELS = ("open", "internal", "restricted")   # in increasing order of restriction
 SOURCE_KINDS = ("item", "document", "generator", "dataset", "other")
 LINK_RELS = ("derived_from", "extracted_from", "truth_of", "same_as", "supersedes", "compared_with",
@@ -131,8 +146,30 @@ def anchor(record: dict) -> str:
     return json_hash({"id": record["id"], "core": record["core"]})
 
 
+def check_method(stage: str, method) -> None:
+    vocab = METHODS.get(stage, {})
+    if method is None:
+        if stage == "extracted":
+            raise RecordError(f"an extracted item needs a method, one of {sorted(vocab)}")
+        return
+    if not isinstance(method, dict) or set(method) - {"name", "detail"}:
+        raise RecordError("method is {'name': ..., 'detail': ...}")
+    if method.get("name") not in vocab:
+        known = sorted(vocab) or "none yet"
+        raise RecordError(f"method {method.get('name')!r} is not a {stage} method ({known})")
+    if "detail" in method and not isinstance(method["detail"], str):
+        raise RecordError("method detail is free text")
+
+
+def _method(method) -> dict | None:
+    if method is None or isinstance(method, dict):
+        return method
+    name, _, detail = str(method).partition(":")
+    return {"name": name.strip(), **({"detail": detail.strip()} if detail.strip() else {})}
+
+
 def new_record(item_id: str, *, type: str, content_schema: str, stage: str, producer: dict,
-               confidentiality: dict, sources: list[dict] | None = None,
+               confidentiality: dict, method: dict | str | None = None, sources: list[dict] | None = None,
                links: list[dict] | None = None, licence: str | None = None,
                retention: dict | None = None, title: str | None = None,
                by: str | None = None, at: str | None = None) -> dict:
@@ -144,9 +181,13 @@ def new_record(item_id: str, *, type: str, content_schema: str, stage: str, prod
     for s in sources or []:
         if s.get("kind") not in SOURCE_KINDS:
             raise RecordError(f"source kind {s.get('kind')!r} not in {SOURCE_KINDS}")
+    method = _method(method)
+    check_method(stage, method)
     at = at or now()
     core = {"type": type, "content_schema": content_schema, "stage": stage, "created": at,
             "producer": producer, "sources": sources or []}
+    if method is not None:
+        core["method"] = method
     if title:
         core["title"] = title
     labels = {"confidentiality": {"level": confidentiality.get("level"),
@@ -204,6 +245,7 @@ def verify(rec: dict) -> None:
     core = rec.get("core", {})
     if core.get("stage") not in STAGES:
         raise RecordError(f"stage {core.get('stage')!r} not in {STAGES}")
+    check_method(core["stage"], core.get("method"))
     log = rec.get("log", [])
     if not log or log[0].get("action") != "create":
         raise RecordError("log must start with a 'create' entry")
