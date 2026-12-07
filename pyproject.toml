@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mneme"
+version = "0.1.0"
+description = "Daedalus common data model: plots with their provenance, sign-off and confidentiality, and a searchable catalogue"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT OR Apache-2.0" }
+dependencies = ["pyarrow>=14"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "jsonschema>=4.18"]
+
+[project.scripts]
+mneme = "mneme.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"mneme.schemas" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

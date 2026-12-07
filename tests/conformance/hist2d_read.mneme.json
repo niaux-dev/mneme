@@ -1,0 +1,106 @@
+{
+ "mneme": "mneme/file/1",
+ "record": {
+  "schema": "mneme/record/1",
+  "id": "mneme:sha256:17e1e0b9ed2d1887f388e7fd9a43c208a70b11c608ce419e904fce1cd1e72013",
+  "core": {
+   "type": "plot",
+   "content_schema": "mneme/plot/1",
+   "stage": "read",
+   "created": "2026-12-07T09:00:00Z",
+   "producer": {
+    "tool": "hepdata-import",
+    "version": "0.0.1"
+   },
+   "sources": [
+    {
+     "kind": "dataset",
+     "id": "ins0000000/t3",
+     "uri": "https://www.hepdata.net/"
+    }
+   ]
+  },
+  "labels": {
+   "confidentiality": {
+    "level": "restricted",
+    "groups": [
+     "itk-steering"
+    ]
+   },
+   "signoffs": [],
+   "links": [],
+   "licence": null,
+   "retention": {
+    "until": "2031-12-31",
+    "policy": "TDR archive"
+   }
+  },
+  "log": [
+   {
+    "seq": 0,
+    "at": "2026-12-07T09:00:00Z",
+    "by": "hepdata-import",
+    "action": "create",
+    "data": {
+     "confidentiality": {
+      "level": "restricted",
+      "groups": [
+       "itk-steering"
+      ]
+     },
+     "signoffs": [],
+     "links": [],
+     "licence": null,
+     "retention": {
+      "until": "2031-12-31",
+      "policy": "TDR archive"
+     }
+    },
+    "prev": "sha256:d728015bfe79207c4df114da7eb17b2dfe0581e827c5aa71b0eae8a5b9cfc441",
+    "hash": "sha256:05923e727edc80ede4a8235e3a64195278daa0f3fc0b0eb3bd4e371ea5f5ad33"
+   }
+  ]
+ },
+ "description": {
+  "schema": "mneme/plot/1",
+  "kind": "hist2d",
+  "panels": [
+   {
+    "x": {
+     "label": "m [GeV]",
+     "quantity": "invariant mass",
+     "symbol": "m",
+     "unit": "GeV",
+     "scale": "linear"
+    },
+    "y": {
+     "label": "η",
+     "quantity": "pseudorapidity",
+     "symbol": "η",
+     "unit": "",
+     "scale": "linear"
+    }
+   }
+  ],
+  "series": [
+   {
+    "name": "entries",
+    "mark": "cells",
+    "panel": 0,
+    "y_axis": "y",
+    "style": {
+     "cmap": "viridis"
+    }
+   }
+  ],
+  "extra": {}
+ },
+ "data": {
+  "series": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  "x_lo": [60.0, 60.0, 60.0, 60.0, 60.0, 76.0, 76.0, 76.0, 76.0, 76.0, 92.0, 92.0, 92.0, 92.0, 92.0, 108.0, 108.0, 108.0, 108.0, 108.0, 124.0, 124.0, 124.0, 124.0, 124.0],
+  "x_hi": [76.0, 76.0, 76.0, 76.0, 76.0, 92.0, 92.0, 92.0, 92.0, 92.0, 108.0, 108.0, 108.0, 108.0, 108.0, 124.0, 124.0, 124.0, 124.0, 124.0, 140.0, 140.0, 140.0, 140.0, 140.0],
+  "y_lo": [-5.0, 1.0, 7.0, 13.0, 19.0, -5.0, 1.0, 7.0, 13.0, 19.0, -5.0, 1.0, 7.0, 13.0, 19.0, -5.0, 1.0, 7.0, 13.0, 19.0, -5.0, 1.0, 7.0, 13.0, 19.0],
+  "y_hi": [1.0, 7.0, 13.0, 19.0, 25.0, 1.0, 7.0, 13.0, 19.0, 25.0, 1.0, 7.0, 13.0, 19.0, 25.0, 1.0, 7.0, 13.0, 19.0, 25.0, 1.0, 7.0, 13.0, 19.0, 25.0],
+  "z": [50.0, 40.0, 30.0, 20.0, 10.0, 100.0, 80.0, 60.0, 40.0, 20.0, 150.0, 120.0, 90.0, 60.0, 30.0, 200.0, 160.0, 120.0, 80.0, 40.0, 250.0, 200.0, 150.0, 100.0, 50.0]
+ }
+}

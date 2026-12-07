@@ -1,0 +1,202 @@
+{
+ "items": {
+  "line_generated": {
+   "id": "mneme:sha256:d6424b218aaf7a6c43856d2120c5b2fdda460f27881a8fa69c570d3a1def09ae",
+   "head": "sha256:573a180f6db9443ddad98d8486d4ae142de023c07f39ea1ee3b1d84041ad4d0d",
+   "log": 1,
+   "rows": 40,
+   "columns": [
+    "series",
+    "x",
+    "y"
+   ]
+  },
+  "hist1d_generated": {
+   "id": "mneme:sha256:35b9ac090d9344ac6e76b0d47b09f14a959fb38fc0479cdda93ccf9f90eb62da",
+   "head": "sha256:e55b8383e0519784bf9c46220d0d2d54d21a95b833c0a925ddd550ee7e2771e5",
+   "log": 2,
+   "rows": 25,
+   "columns": [
+    "series",
+    "x_lo",
+    "x_hi",
+    "y"
+   ]
+  },
+  "markers_extracted": {
+   "id": "mneme:sha256:6de768dad6850a1fff948ca8c7acea28e8aad4190e4c65ecd2422cde5b8dda9f",
+   "head": "sha256:9755a420e2feed229a942535f501c5b608416615b364eb3a90b4fde657ff90cf",
+   "log": 4,
+   "rows": 12,
+   "columns": [
+    "series",
+    "x",
+    "y",
+    "y_lo",
+    "y_hi",
+    "ey_lo",
+    "ey_hi"
+   ]
+  },
+  "hist2d_read": {
+   "id": "mneme:sha256:17e1e0b9ed2d1887f388e7fd9a43c208a70b11c608ce419e904fce1cd1e72013",
+   "head": "sha256:05923e727edc80ede4a8235e3a64195278daa0f3fc0b0eb3bd4e371ea5f5ad33",
+   "log": 1,
+   "rows": 25,
+   "columns": [
+    "series",
+    "x_lo",
+    "x_hi",
+    "y_lo",
+    "y_hi",
+    "z"
+   ]
+  },
+  "pie_generated": {
+   "id": "mneme:sha256:8ac06876dab78b179dd8707b1214bf0d98f9ab1476b0df1945b539fcfe70b406",
+   "head": "sha256:068bd69b815b804a9181002402ea3b25dab8db6b64eb626eccf34070cabb5e67",
+   "log": 1,
+   "rows": 4,
+   "columns": [
+    "series",
+    "label",
+    "y"
+   ]
+  },
+  "bar_declassified": {
+   "id": "mneme:sha256:42a92a3bb4d673dc7672af82ff828f662377abfec1f0653be09b113670c89bcf",
+   "head": "sha256:15b33643e6d53800c7b3673fa188e5ca021863e728017cc96d42a4a88544fb41",
+   "log": 2,
+   "rows": 8,
+   "columns": [
+    "series",
+    "label",
+    "y"
+   ]
+  },
+  "twin_y_generated": {
+   "id": "mneme:sha256:7a4d0d4bad76ad0740a79fb1c5b75ad4e976b085ce8ebc9b39c3e0db69daee4e",
+   "head": "sha256:6ee140d38248c1446132c6757bb8aa70d53b6b46e2c18ecbfbe20eac4dd5d9a5",
+   "log": 1,
+   "rows": 36,
+   "columns": [
+    "series",
+    "x",
+    "y"
+   ]
+  },
+  "multipanel_generated": {
+   "id": "mneme:sha256:bbfe769b8e71b9f7f222da022468432ce2de9397a77d8a385d9622d554423d42",
+   "head": "sha256:75b99c8c57790eac51fa1cafd856334166037b27c08026fe65131ac14d29832c",
+   "log": 1,
+   "rows": 8,
+   "columns": [
+    "series",
+    "x",
+    "y"
+   ]
+  }
+ },
+ "numbers": [
+  [
+   0.0,
+   "0"
+  ],
+  [
+   -0.0,
+   "0"
+  ],
+  [
+   1.0,
+   "1"
+  ],
+  [
+   -1.0,
+   "-1"
+  ],
+  [
+   0.1,
+   "0.1"
+  ],
+  [
+   1.5,
+   "1.5"
+  ],
+  [
+   100.0,
+   "100"
+  ],
+  [
+   123.456,
+   "123.456"
+  ],
+  [
+   1e+21,
+   "1e+21"
+  ],
+  [
+   1e+20,
+   "100000000000000000000"
+  ],
+  [
+   1.5e+21,
+   "1.5e+21"
+  ],
+  [
+   1e-06,
+   "0.000001"
+  ],
+  [
+   1e-07,
+   "1e-7"
+  ],
+  [
+   1.234e-07,
+   "1.234e-7"
+  ],
+  [
+   5e-324,
+   "5e-324"
+  ],
+  [
+   1.7976931348623157e+308,
+   "1.7976931348623157e+308"
+  ],
+  [
+   9007199254740992,
+   "9007199254740992"
+  ],
+  [
+   9007199254740994,
+   "9007199254740994"
+  ],
+  [
+   1.234e-06,
+   "0.000001234"
+  ],
+  [
+   333333333.3333333,
+   "333333333.3333333"
+  ],
+  [
+   9007199254740992.0,
+   "9007199254740992"
+  ],
+  [
+   1e+16,
+   "10000000000000000"
+  ],
+  [
+   1.2345678901234567e+19,
+   "12345678901234567000"
+  ],
+  [
+   -4.5e-10,
+   "-4.5e-10"
+  ],
+  [
+   3e-05,
+   "0.00003"
+  ]
+ ]
+}

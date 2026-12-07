@@ -1,0 +1,109 @@
+{
+ "mneme": "mneme/file/1",
+ "record": {
+  "schema": "mneme/record/1",
+  "id": "mneme:sha256:42a92a3bb4d673dc7672af82ff828f662377abfec1f0653be09b113670c89bcf",
+  "core": {
+   "type": "plot",
+   "content_schema": "mneme/plot/1",
+   "stage": "generated",
+   "created": "2026-12-07T09:00:00Z",
+   "producer": {
+    "tool": "perdix",
+    "version": "0.1.0"
+   },
+   "sources": []
+  },
+  "labels": {
+   "confidentiality": {
+    "level": "open",
+    "groups": []
+   },
+   "signoffs": [],
+   "links": [],
+   "licence": null,
+   "retention": null
+  },
+  "log": [
+   {
+    "seq": 0,
+    "at": "2026-12-07T09:00:00Z",
+    "by": "perdix",
+    "action": "create",
+    "data": {
+     "confidentiality": {
+      "level": "internal",
+      "groups": [
+       "daedalus-dev"
+      ]
+     },
+     "signoffs": [],
+     "links": [],
+     "licence": null,
+     "retention": null
+    },
+    "prev": "sha256:72f3530d853130e189f5bd7bb61e697a88e69fa529c50fa2bade2d335280e0e0",
+    "hash": "sha256:7f335ba579c87828894723cbcedfe54c07490a774fbdb0483aec1f6c28c94e99"
+   },
+   {
+    "seq": 1,
+    "at": "2026-12-07T10:30:00Z",
+    "by": "b.approver",
+    "action": "classify",
+    "data": {
+     "level": "open",
+     "groups": []
+    },
+    "prev": "sha256:7f335ba579c87828894723cbcedfe54c07490a774fbdb0483aec1f6c28c94e99",
+    "hash": "sha256:15b33643e6d53800c7b3673fa188e5ca021863e728017cc96d42a4a88544fb41"
+   }
+  ]
+ },
+ "description": {
+  "schema": "mneme/plot/1",
+  "kind": "bar",
+  "panels": [
+   {
+    "x": {
+     "label": "layout",
+     "scale": "category",
+     "categories": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    "y": {
+     "label": "material [X0 %]",
+     "quantity": "material budget",
+     "symbol": "x/X0",
+     "unit": "%",
+     "scale": "linear"
+    }
+   }
+  ],
+  "series": [
+   {
+    "name": "simulation",
+    "mark": "bar",
+    "panel": 0,
+    "y_axis": "y",
+    "style": {}
+   },
+   {
+    "name": "2026",
+    "mark": "bar",
+    "panel": 0,
+    "y_axis": "y",
+    "style": {}
+   }
+  ],
+  "extra": {}
+ },
+ "data": {
+  "series": [0, 0, 0, 0, 1, 1, 1, 1],
+  "label": ["A", "B", "C", "D", "A", "B", "C", "D"],
+  "y": [1.14, 28.2, 29.1, 0.678, 1.11, 33.0, 26.6, 0.777]
+ }
+}

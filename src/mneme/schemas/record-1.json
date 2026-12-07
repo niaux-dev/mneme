@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://niaux-dev.github.io/mneme/schemas/record-1.json",
+  "title": "mneme/record/1",
+  "description": "Provenance, stage, sign-off and confidentiality of one Mneme item. core is fixed at creation; labels are the result of replaying log.",
+  "type": "object",
+  "required": ["schema", "id", "core", "labels", "log"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "mneme/record/1"},
+    "id": {"$ref": "#/$defs/item_id"},
+    "core": {
+      "type": "object",
+      "required": ["type", "content_schema", "stage", "created", "producer", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"enum": ["plot"]},
+        "content_schema": {"type": "string"},
+        "stage": {"enum": ["generated", "read", "extracted"]},
+        "created": {"$ref": "#/$defs/time"},
+        "title": {"type": "string"},
+        "producer": {
+          "type": "object",
+          "required": ["tool"],
+          "description": "What made the item: tool and version, and optionally run id, agent (model) and operator.",
+          "properties": {
+            "tool": {"type": "string", "minLength": 1},
+            "version": {"type": "string"},
+            "run": {"type": "string"},
+            "agent": {"type": "string"},
+            "operator": {"type": "string"}
+          }
+        },
+        "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}}
+      }
+    },
+    "labels": {"$ref": "#/$defs/labels"},
+    "log": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/entry"}}
+  },
+  "$defs": {
+    "item_id": {"type": "string", "pattern": "^mneme:sha256:[0-9a-f]{64}$"},
+    "hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "time": {"type": "string", "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d+)?Z$"},
+    "source": {
+      "type": "object",
+      "required": ["kind"],
+      "description": "Where the item came from. item: another Mneme item (id). document: a paper, note or drawing (id, uri, locator such as page and figure). generator: a generator run (tool, version, seed, config). dataset: a published dataset (id, uri).",
+      "properties": {
+        "kind": {"enum": ["item", "document", "generator", "dataset", "other"]},
+        "id": {"type": "string"},
+        "uri": {"type": "string"},
+        "hash": {"$ref": "#/$defs/hash"},
+        "locator": {"type": "object"},
+        "tool": {"type": "string"},
+        "version": {"type": "string"},
+        "seed": {"type": "integer"}
+      }
+    },
+    "confidentiality": {
+      "type": "object",
+      "required": ["level", "groups"],
+      "additionalProperties": false,
+      "properties": {
+        "level": {"enum": ["open", "internal", "restricted"]},
+        "groups": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "link": {
+      "type": "object",
+      "required": ["rel", "target"],
+      "additionalProperties": false,
+      "properties": {
+        "rel": {"enum": ["derived_from", "extracted_from", "truth_of", "same_as", "supersedes", "compared_with", "rendered_as", "cites"]},
+        "target": {"type": "string"}
+      }
+    },
+    "signoff": {
+      "type": "object",
+      "required": ["tag", "by", "at", "seq"],
+      "additionalProperties": false,
+      "properties": {
+        "tag": {"type": "string", "minLength": 1},
+        "by": {"type": "string"},
+        "at": {"$ref": "#/$defs/time"},
+        "seq": {"type": "integer", "minimum": 1},
+        "role": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    },
+    "labels": {
+      "type": "object",
+      "required": ["confidentiality", "signoffs", "links", "licence", "retention"],
+      "additionalProperties": false,
+      "properties": {
+        "confidentiality": {"$ref": "#/$defs/confidentiality"},
+        "signoffs": {"type": "array", "items": {"$ref": "#/$defs/signoff"}},
+        "links": {"type": "array", "items": {"$ref": "#/$defs/link"}},
+        "licence": {"type": ["string", "null"], "description": "SPDX identifier, or a short name for non-open terms"},
+        "retention": {
+          "type": ["object", "null"],
+          "properties": {"until": {"type": "string"}, "policy": {"type": "string"}}
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": ["seq", "at", "by", "action", "data", "prev", "hash"],
+      "additionalProperties": false,
+      "properties": {
+        "seq": {"type": "integer", "minimum": 0},
+        "at": {"$ref": "#/$defs/time"},
+        "by": {"type": "string"},
+        "action": {"enum": ["create", "signoff", "revoke", "classify", "link", "unlink", "set"]},
+        "data": {"type": "object"},
+        "prev": {"$ref": "#/$defs/hash"},
+        "hash": {"$ref": "#/$defs/hash"}
+      }
+    }
+  }
+}
